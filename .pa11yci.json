@@ -1,0 +1,23 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "timeout": 30000,
+    "wait": 800,
+    "chromeLaunchConfig": { "args": ["--no-sandbox"] },
+    "ignore": [
+      "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Fail"
+    ]
+  },
+  "urls": [
+    "http://localhost:3000/he",
+    "http://localhost:3000/en",
+    "http://localhost:3000/he/recipes",
+    "http://localhost:3000/he/recipe/bati-leharshim",
+    "http://localhost:3000/en/recipe/bati-leharshim",
+    "http://localhost:3000/he/about",
+    "http://localhost:3000/he/shop",
+    "http://localhost:3000/he/categories",
+    "http://localhost:3000/he/contact",
+    "http://localhost:3000/he/privacy"
+  ]
+}

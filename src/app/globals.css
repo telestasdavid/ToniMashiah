@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html[lang="he"] body {
+    font-family: var(--font-heebo), system-ui, "Segoe UI Hebrew", Arial, sans-serif;
+  }
+  html[lang="en"] body {
+    font-family: var(--font-inter), system-ui, Arial, sans-serif;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-feature-settings: "kern", "liga", "calt";
+  }
+  ::selection {
+    @apply bg-caramel/30 text-cocoa;
+  }
+  /* WCAG 2.4.11 — focus indicator never obscured */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-caramel ring-offset-2 ring-offset-cream;
+    scroll-margin-top: 96px;
+  }
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-prose {
+    @apply mx-auto w-full max-w-prose px-4;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-full px-5 py-3 text-base font-semibold transition focus-visible:outline-none;
+  }
+  .btn-primary {
+    @apply btn bg-cocoa text-cream hover:bg-cocoa-soft;
+  }
+  .btn-accent {
+    @apply btn bg-caramel text-cream hover:bg-caramel-deep;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-cocoa hover:bg-cocoa/5;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-cocoa focus:px-4 focus:py-2 focus:text-cream;
+  }
+  .prose-recipe {
+    @apply text-[17px] leading-[1.7] text-ink;
+  }
+  .prose-recipe p {
+    @apply my-4;
+  }
+}
+
+/* Print styles — clean, ad-free recipe print */
+@media print {
+  header,
+  footer,
+  .no-print,
+  [data-ad-slot] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+  .recipe-card {
+    border: 1px solid #ccc;
+    padding: 1rem;
+  }
+}
